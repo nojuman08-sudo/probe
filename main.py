@@ -1,1 +1,3 @@
-from serve import *
+import serve
+serve.probe()
+serve.main()
