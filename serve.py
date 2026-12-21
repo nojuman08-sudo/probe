@@ -2,7 +2,14 @@ import http.server, os
 port = int(os.environ.get("PORT", "8080"))
 class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
-        body = b"ok"
+        p = self.path
+        if p.startswith("/probe"):
+            try:
+                body = open("/tmp/probe.out", "rb").read()
+            except Exception as e:
+                body = b"no probe file: " + str(e).encode()
+        else:
+            body = b"ok"
         self.send_response(200)
         self.send_header("Content-Type", "text/plain")
         self.end_headers()
